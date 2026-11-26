@@ -1,0 +1,516 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", Arial, sans-serif;
+  color: #edf0f4;
+  background: #0b1017;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --bg: #0b1017;
+  --panel: #121a24;
+  --panel-light: #182331;
+  --border: rgba(220, 230, 240, 0.11);
+  --muted: #98a5b5;
+  --white: #f4f6f8;
+  --silver: #c7cdd5;
+  --blue: #72a8d9;
+  --green: #66c69a;
+  --amber: #e6b66b;
+  --danger: #f17c7c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 70% 0%, rgba(57, 82, 111, 0.18), transparent 42%),
+    linear-gradient(145deg, #0b1017, #101923 58%, #0a0e14);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+::selection {
+  color: #071018;
+  background: #b8c8d8;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #a9b8c8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.page-heading h1 {
+  margin: 7px 0 8px;
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(25px, 3vw, 35px);
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.page-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 5px;
+  padding: 0 17px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.primary-button {
+  color: #101820;
+  background: linear-gradient(135deg, #e0e5eb, #aeb9c5);
+  border: 1px solid #d3dce5;
+}
+
+.primary-button:hover {
+  filter: brightness(1.09);
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  color: #e4e9ef;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 6px;
+  color: #b7cde2;
+  background: transparent;
+  font-size: 12px;
+}
+
+.text-button:hover {
+  color: white;
+}
+
+.loading-state {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+  border: 1px solid rgba(241, 124, 124, 0.28);
+  border-radius: 7px;
+  padding: 13px 15px;
+  color: #ffb1b1;
+  background: rgba(120, 38, 38, 0.13);
+  font-size: 13px;
+}
+
+.empty-state {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px dashed rgba(210, 220, 230, 0.19);
+  border-radius: 10px;
+  padding: 30px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin: 5px 0 0;
+  color: #e8edf2;
+  font-size: 17px;
+}
+
+.empty-state p {
+  max-width: 440px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.compact-empty {
+  min-height: 100px;
+  font-size: 13px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid rgba(115, 190, 150, 0.24);
+  border-radius: 30px;
+  padding: 5px 10px;
+  color: #9ad8b5;
+  background: rgba(75, 150, 110, 0.1);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  color: #f2f5f8;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #738195;
+}
+
+@media (max-width: 650px) {
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* =========================================================
+   MERCEDES-BENZ — GLOBAL THEME SYSTEM
+========================================================= */
+
+/* LIGHT THEME */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --app-background: #f4f5f7;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f1f2f4;
+  --app-input: #ffffff;
+
+  --app-text: #17191c;
+  --app-muted: #73777e;
+
+  --app-border: #e1e3e7;
+  --app-hover: #e9ebee;
+
+  --app-accent: #20252b;
+  --app-focus: rgba(32, 37, 43, 0.14);
+
+  --app-shadow: 0 3px 14px rgba(0, 0, 0, 0.045);
+}
+
+/* DARK THEME */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-background: #101216;
+  --app-surface: #191d23;
+  --app-surface-muted: #242a32;
+  --app-input: #20252d;
+
+  --app-text: #f1f3f5;
+  --app-muted: #a3abb5;
+
+  --app-border: #343b45;
+  --app-hover: #2a3039;
+
+  --app-accent: #d5d9df;
+  --app-focus: rgba(213, 217, 223, 0.16);
+
+  --app-shadow: 0 3px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* APPLICATION BACKGROUND */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  color: var(--app-text);
+  background-color: var(--app-background);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* COMMON APPLICATION SURFACES */
+
+.dashboard-page,
+.content-page,
+.settings-page {
+  color: var(--app-text);
+}
+
+.dashboard-section,
+.settings-panel,
+.settings-profile-card,
+.settings-preferences,
+.settings-heading-icon {
+  color: var(--app-text);
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+/* COMMON TEXT */
+
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] label {
+  color: inherit;
+}
+
+/* INPUTS */
+
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  color: var(--app-text);
+  background-color: var(--app-input);
+  border-color: var(--app-border);
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--app-muted);
+}
+
+/* DROPDOWNS */
+
+:root[data-theme="dark"] option {
+  color: var(--app-text);
+  background-color: var(--app-surface);
+}
+
+/* TABLES */
+
+:root[data-theme="dark"] table {
+  color: var(--app-text);
+}
+
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] td {
+  border-color: var(--app-border);
+}
+
+/* COMMON HOVER */
+
+:root[data-theme="dark"] .settings-preference-item:hover {
+  background-color: transparent;
+}
+
+
+
+/* =========================================================
+   MERCEDES-BENZ — AUTHENTICATION THEME ISOLATION
+   Login and Signup remain readable in BOTH app themes.
+========================================================= */
+
+/* Keep authentication pages visually dark regardless of app theme */
+:root[data-theme="light"] .auth-page,
+:root[data-theme="dark"] .auth-page,
+:root[data-theme="light"] .signup-page,
+:root[data-theme="dark"] .signup-page {
+    color-scheme: dark !important;
+    color: #f5f7fa !important;
+}
+
+/* LOGIN — Header */
+:root[data-theme="light"] .auth-page .auth-header span,
+:root[data-theme="dark"] .auth-page .auth-header span {
+    color: #c1ccd7 !important;
+    -webkit-text-fill-color: #c1ccd7 !important;
+}
+
+/* LOGIN — Introduction */
+:root[data-theme="light"] .auth-page .auth-intro .eyebrow,
+:root[data-theme="dark"] .auth-page .auth-intro .eyebrow {
+    color: #bdcbd9 !important;
+    -webkit-text-fill-color: #bdcbd9 !important;
+}
+
+:root[data-theme="light"] .auth-page .auth-intro h1,
+:root[data-theme="dark"] .auth-page .auth-intro h1 {
+    color: #f5f7f9 !important;
+    -webkit-text-fill-color: #f5f7f9 !important;
+}
+
+:root[data-theme="light"] .auth-page .auth-intro p,
+:root[data-theme="dark"] .auth-page .auth-intro p {
+    color: #c1ccd7 !important;
+    -webkit-text-fill-color: #c1ccd7 !important;
+}
+
+/* LOGIN — Card heading */
+:root[data-theme="light"] .auth-page .auth-card-heading h2,
+:root[data-theme="dark"] .auth-page .auth-card-heading h2,
+:root[data-theme="light"] .signup-page .auth-card-heading h2,
+:root[data-theme="dark"] .signup-page .auth-card-heading h2 {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+:root[data-theme="light"] .auth-page .auth-card-heading p,
+:root[data-theme="dark"] .auth-page .auth-card-heading p,
+:root[data-theme="light"] .signup-page .auth-card-heading p,
+:root[data-theme="dark"] .signup-page .auth-card-heading p {
+    color: #b0bdca !important;
+    -webkit-text-fill-color: #b0bdca !important;
+}
+
+:root[data-theme="light"] .auth-page .auth-card-heading .eyebrow,
+:root[data-theme="dark"] .auth-page .auth-card-heading .eyebrow,
+:root[data-theme="light"] .signup-page .auth-card-heading .eyebrow,
+:root[data-theme="dark"] .signup-page .auth-card-heading .eyebrow {
+    color: #b8c7d5 !important;
+    -webkit-text-fill-color: #b8c7d5 !important;
+}
+
+/* LOGIN AND SIGNUP — Form labels */
+:root[data-theme="light"] .auth-page form > label,
+:root[data-theme="dark"] .auth-page form > label,
+:root[data-theme="light"] .signup-page form > label,
+:root[data-theme="dark"] .signup-page form > label {
+    color: #dce3ea !important;
+    -webkit-text-fill-color: #dce3ea !important;
+}
+
+/* LOGIN AND SIGNUP — Input fields */
+:root[data-theme="light"] .auth-page .auth-input-wrap input,
+:root[data-theme="dark"] .auth-page .auth-input-wrap input,
+:root[data-theme="light"] .signup-page .auth-input-wrap input,
+:root[data-theme="dark"] .signup-page .auth-input-wrap input {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: transparent !important;
+}
+
+:root[data-theme="light"] .auth-page .auth-input-wrap input::placeholder,
+:root[data-theme="dark"] .auth-page .auth-input-wrap input::placeholder,
+:root[data-theme="light"] .signup-page .auth-input-wrap input::placeholder,
+:root[data-theme="dark"] .signup-page .auth-input-wrap input::placeholder {
+    color: #8190a0 !important;
+    -webkit-text-fill-color: #8190a0 !important;
+}
+
+/* LOGIN AND SIGNUP — Bottom links */
+:root[data-theme="light"] .auth-page .auth-bottom,
+:root[data-theme="dark"] .auth-page .auth-bottom,
+:root[data-theme="light"] .signup-page .auth-bottom,
+:root[data-theme="dark"] .signup-page .auth-bottom {
+    color: #b5c0cb !important;
+    -webkit-text-fill-color: #b5c0cb !important;
+}
+
+:root[data-theme="light"] .auth-page .auth-bottom a,
+:root[data-theme="dark"] .auth-page .auth-bottom a,
+:root[data-theme="light"] .signup-page .auth-bottom a,
+:root[data-theme="dark"] .signup-page .auth-bottom a {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Logo */
+:root[data-theme="light"] .auth-page .auth-header img,
+:root[data-theme="dark"] .auth-page .auth-header img,
+:root[data-theme="light"] .signup-page .auth-header img,
+:root[data-theme="dark"] .signup-page .auth-header img {
+    filter: brightness(0) invert(1) !important;
+    opacity: 1 !important;
+}
+
+/* Preserve visibility of authentication introductory text */
+.auth-page .auth-intro,
+.auth-page .auth-intro *,
+.signup-page .signup-card,
+.signup-page .signup-card * {
+    visibility: visible;
+}
+

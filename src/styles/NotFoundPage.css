@@ -1,0 +1,28 @@
+.not-found {
+  display: flex;
+  min-height: min(72vh, 680px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 32px 20px;
+  color: var(--app-text);
+  text-align: center;
+}
+
+.not-found > svg {
+  width: 74px;
+  height: 74px;
+  margin-bottom: 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 22px;
+  padding: 18px;
+  color: var(--app-text);
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow);
+}
+
+.not-found h1 { margin: 0; color: var(--app-text); font-size: clamp(25px, 4vw, 38px); }
+.not-found p { margin: 0 0 8px; color: var(--app-muted); }
+.not-found .primary-button { transition: transform 180ms ease, box-shadow 180ms ease; }
+.not-found .primary-button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.15); }

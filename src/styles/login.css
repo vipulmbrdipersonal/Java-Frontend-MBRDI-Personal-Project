@@ -1,0 +1,532 @@
+﻿
+/* =========================================================
+   MERCEDES-BENZ â€” LOGIN PAGE
+========================================================= */
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  background: #080d13;
+  color: #f5f7fa;
+}
+
+/* Full-screen Mercedes vehicle background */
+.auth-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 8, 15, 0.94) 0%,
+      rgba(3, 8, 15, 0.78) 42%,
+      rgba(3, 8, 15, 0.35) 100%
+    ),
+    url("/assets/images/mercedes-gwagon-bg.png") center / cover no-repeat;
+  transform: scale(1.01);
+}
+
+.auth-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  background:
+    linear-gradient(
+      160deg,
+      transparent 52%,
+      rgba(190, 205, 220, 0.13) 52.2%,
+      transparent 52.6%
+    ),
+    linear-gradient(
+      15deg,
+      transparent 68%,
+      rgba(190, 205, 220, 0.1) 68.2%,
+      transparent 68.6%
+    );
+  pointer-events: none;
+}
+
+.auth-background::after {
+  content: "";
+  position: absolute;
+  width: 65vw;
+  height: 30vw;
+  min-height: 230px;
+  right: -10vw;
+  bottom: 3vh;
+  border: 1px solid rgba(190, 205, 220, 0.11);
+  border-radius: 50%;
+  transform: perspective(500px) rotateX(68deg);
+  box-shadow:
+    0 0 0 35px rgba(190, 205, 220, 0.025),
+    0 0 0 70px rgba(190, 205, 220, 0.018);
+  pointer-events: none;
+}
+
+/* Header */
+.auth-header {
+  position: relative;
+  z-index: 1;
+  min-height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6vw;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(5, 10, 17, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.auth-header img {
+  width: 150px;
+  height: 70px;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.auth-header span {
+  color: #c1ccd7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* Main layout */
+.auth-main {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, 88%);
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 430px;
+  align-items: center;
+  gap: 70px;
+  margin: 0 auto;
+  padding: 55px 0;
+}
+
+/* Introduction */
+.auth-intro {
+  max-width: 570px;
+}
+
+.auth-intro .eyebrow {
+  color: #bdcbd9;
+  letter-spacing: 3px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.auth-intro h1 {
+  margin: 20px 0;
+  color: #f5f7f9;
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(34px, 5vw, 59px);
+  font-weight: 500;
+  letter-spacing: -2.5px;
+  line-height: 1.17;
+  text-shadow: 0 3px 25px rgba(0, 0, 0, 0.5);
+}
+
+.auth-intro p {
+  max-width: 420px;
+  color: #c1ccd7;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Login card */
+.auth-card {
+  width: 100%;
+  border: 1px solid rgba(220, 230, 240, 0.18);
+  border-radius: 10px;
+  padding: 34px;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 34, 47, 0.90),
+    rgba(8, 14, 23, 0.93)
+  );
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.auth-card-heading {
+  margin-bottom: 27px;
+}
+
+.auth-card-heading .eyebrow {
+  color: #b8c7d5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.auth-card-heading h2 {
+  margin: 8px 0;
+  color: #ffffff;
+  font-family: Montserrat, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.auth-card-heading p {
+  margin: 0;
+  color: #b0bdca;
+  font-size: 13px;
+}
+
+/* Form */
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card form > label {
+  margin: 14px 0 8px;
+  color: #dce3ea;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Input fields */
+.auth-input-wrap {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid rgba(220, 230, 240, 0.19);
+  border-radius: 5px;
+  padding: 0 13px;
+  color: #aab8c6;
+  background: rgba(4, 9, 15, 0.65);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-input-wrap:focus-within {
+  border-color: #c3d2e0;
+  box-shadow: 0 0 0 3px rgba(195, 210, 224, 0.09);
+}
+
+.auth-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  outline: 0;
+  color: #ffffff;
+  background: transparent;
+  font-size: 13px;
+}
+
+.auth-input-wrap input::placeholder {
+  color: #8190a0;
+}
+
+/* Password visibility button */
+.password-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 5px;
+  color: #aab8c6;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: #ffffff;
+}
+
+/* Remember and secure access */
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 17px 0 20px;
+  color: #b9c4cf;
+  font-size: 11px;
+}
+
+.remember-option,
+.secure-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.remember-option {
+  cursor: pointer;
+}
+
+.remember-option input {
+  accent-color: #bdcbd9;
+  cursor: pointer;
+}
+
+.secure-label {
+  color: #9fc5b1;
+}
+
+/* Sign-in button */
+.auth-submit {
+  min-height: 48px;
+  border: 1px solid #e1e6eb;
+  border-radius: 5px;
+  color: #111922;
+  background: linear-gradient(120deg, #edf0f3, #aebbc9);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(180, 198, 216, 0.15);
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Account creation link */
+.auth-bottom {
+  margin-top: 23px;
+  color: #b5c0cb;
+  font-size: 12px;
+  text-align: center;
+}
+
+.auth-bottom a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-bottom a:hover {
+  text-decoration: underline;
+}
+
+/* Feedback */
+.auth-error,
+.auth-success {
+  margin: 12px 0;
+  border-radius: 5px;
+  padding: 11px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.auth-error {
+  border: 1px solid rgba(241, 124, 124, 0.3);
+  color: #ffaaaa;
+  background: rgba(130, 40, 40, 0.2);
+}
+
+.auth-success {
+  border: 1px solid rgba(102, 198, 154, 0.3);
+  color: #9de1bd;
+  background: rgba(35, 110, 75, 0.2);
+}
+
+/* Footer */
+.auth-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 6vw;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a4b0bd;
+  font-size: 10px;
+  letter-spacing: 1px;
+  background: rgba(5, 10, 17, 0.2);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .auth-main {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 35px;
+  }
+
+  .auth-intro {
+    text-align: center;
+  }
+
+  .auth-intro p {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .auth-card {
+    max-width: 470px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .auth-header {
+    min-height: 75px;
+  }
+
+  .auth-header img {
+    width: 115px;
+    height: 55px;
+  }
+
+  .auth-header span {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .auth-main {
+    width: 91%;
+    padding: 35px 0;
+  }
+
+  .auth-intro h1 {
+    letter-spacing: -1px;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+
+  .auth-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/* =========================================================
+   AUTH PAGES — THEME-INDEPENDENT TEXT VISIBILITY FIX
+   Keeps login page readable in both application themes
+========================================================= */
+
+.auth-page,
+.auth-page * {
+  color-scheme: dark;
+}
+
+/* Header text */
+.auth-page .auth-header span {
+  color: #c1ccd7 !important;
+  -webkit-text-fill-color: #c1ccd7 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* THE BEST OR NOTHING */
+.auth-page .auth-intro .eyebrow {
+  color: #bdcbd9 !important;
+  -webkit-text-fill-color: #bdcbd9 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Main welcome heading */
+.auth-page .auth-intro h1 {
+  color: #f5f7f9 !important;
+  -webkit-text-fill-color: #f5f7f9 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Description */
+.auth-page .auth-intro p {
+  color: #c1ccd7 !important;
+  -webkit-text-fill-color: #c1ccd7 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Ensure introductory section remains visible */
+.auth-page .auth-intro {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Preserve logo visibility */
+.auth-page .auth-header img {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+/* =========================================================
+   AUTH FORM INPUT VISIBILITY — LIGHT & DARK THEME
+   ========================================================= */
+
+.auth-page .auth-input-wrap input,
+.signup-page .auth-input-wrap input,
+.auth-page .auth-input-wrap textarea,
+.signup-page .auth-input-wrap textarea,
+.auth-page .auth-input-wrap select,
+.signup-page .auth-input-wrap select {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.07) !important;
+    opacity: 1 !important;
+}
+
+/* Placeholder text */
+.auth-page .auth-input-wrap input::placeholder,
+.signup-page .auth-input-wrap input::placeholder,
+.auth-page .auth-input-wrap textarea::placeholder,
+.signup-page .auth-input-wrap textarea::placeholder {
+    color: #aebdca !important;
+    -webkit-text-fill-color: #aebdca !important;
+    opacity: 1 !important;
+}
+
+/* Password fields — masked dots and visible password */
+.auth-page .auth-input-wrap input[type="password"],
+.signup-page .auth-input-wrap input[type="password"],
+.auth-page .auth-input-wrap input[type="text"],
+.signup-page .auth-input-wrap input[type="text"] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Browser autofill */
+.auth-page .auth-input-wrap input:-webkit-autofill,
+.signup-page .auth-input-wrap input:-webkit-autofill,
+.auth-page .auth-input-wrap input:-webkit-autofill:hover,
+.signup-page .auth-input-wrap input:-webkit-autofill:hover,
+.auth-page .auth-input-wrap input:-webkit-autofill:focus,
+.signup-page .auth-input-wrap input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0 1000px #18222d inset !important;
+    box-shadow: 0 0 0 1000px #18222d inset !important;
+}
+
+/* Focus state */
+.auth-page .auth-input-wrap input:focus,
+.signup-page .auth-input-wrap input:focus {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    outline: none;
+}
+

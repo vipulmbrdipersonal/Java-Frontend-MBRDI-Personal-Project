@@ -1,0 +1,851 @@
+
+/* =========================================================
+   MERCEDES-BENZ VEHICLE DETAILS
+   Premium Obsidian Black / Silver Theme
+   ========================================================= */
+
+/* ---------------- THEME VARIABLES ---------------- */
+
+.catalog-detail-page {
+  --text-primary: #202b3b;
+  --text-secondary: #586a7e;
+  --text-muted: #8291a2;
+
+  --border-color: #d8e0e9;
+  --card-background: #ffffff;
+  --surface-secondary: #edf2f7;
+  --surface-hover: #f5f8fb;
+
+  --catalog-accent: #087fe5;
+  --catalog-accent-hover: #006bc5;
+
+  --hero-background: #e5ebf2;
+  --purchase-shadow: 0 12px 35px rgba(20, 36, 55, 0.08);
+
+  padding-bottom: 48px;
+  color: var(--text-primary);
+}
+
+/* LIGHT MODE */
+
+html[data-theme="light"] .catalog-detail-page {
+  --text-primary: #172334;
+  --text-secondary: #536477;
+  --text-muted: #7c8b9b;
+
+  --border-color: #dce3eb;
+  --card-background: #ffffff;
+  --surface-secondary: #edf2f7;
+  --surface-hover: #f3f6fa;
+
+  --catalog-accent: #087fe5;
+  --catalog-accent-hover: #006bc5;
+
+  --hero-background: #e8edf3;
+  --purchase-shadow: 0 12px 35px rgba(20, 36, 55, 0.08);
+}
+
+/* DARK MODE */
+
+html[data-theme="dark"] .catalog-detail-page {
+  --text-primary: #f4f7fc;
+  --text-secondary: #b8c5d8;
+  --text-muted: #91a2b5;
+
+  --border-color: #30435b;
+  --card-background: #111d2c;
+  --surface-secondary: #19283c;
+  --surface-hover: #1d3048;
+
+  --catalog-accent: #168fff;
+  --catalog-accent-hover: #4aaaff;
+
+  --hero-background: #19283c;
+  --purchase-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------------- BACK BUTTON ---------------- */
+
+.catalog-detail-page .catalog-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 0;
+  margin-bottom: 24px;
+
+  border: none;
+  background: transparent;
+
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.catalog-detail-page .catalog-back-button:hover {
+  color: var(--catalog-accent);
+}
+
+.catalog-detail-page .catalog-back-button svg {
+  transition: transform 0.2s ease;
+}
+
+.catalog-detail-page .catalog-back-button:hover svg {
+  transform: translateX(-3px);
+}
+
+/* =========================================================
+   VEHICLE HERO SECTION
+   ========================================================= */
+
+.catalog-detail-page .catalog-detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+
+  gap: 30px;
+  align-items: center;
+
+  margin-bottom: 40px;
+}
+
+/* ---------------- FULL-FRAME VEHICLE IMAGE ---------------- */
+
+.catalog-detail-page .catalog-detail-image {
+  position: relative;
+
+  width: 100%;
+  height: 350px;
+  min-width: 0;
+
+  display: block;
+  overflow: hidden;
+
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+
+  background: var(--hero-background);
+
+  box-shadow: var(--purchase-shadow);
+}
+
+/*
+  FULL-FRAME IMAGE
+
+  The image now covers the entire image container.
+  No contain, no padding and no empty side spaces.
+*/
+
+.catalog-detail-page .catalog-detail-image img {
+  display: block;
+
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+  min-height: 0;
+
+  object-fit: cover;
+  object-position: center center;
+
+  padding: 0;
+  margin: 0;
+
+  transition: transform 0.6s ease;
+}
+
+/* Premium hover zoom */
+
+.catalog-detail-page .catalog-detail-image:hover img {
+  transform: scale(1.035);
+}
+
+/* Image fallback */
+
+.catalog-detail-page .catalog-detail-image-placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  color: var(--text-secondary);
+  background: var(--hero-background);
+}
+
+.catalog-detail-page .catalog-detail-image-placeholder svg {
+  opacity: 0.75;
+}
+
+.catalog-detail-page .catalog-detail-image-placeholder span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* Image caption */
+
+.catalog-detail-page .catalog-image-label {
+  position: absolute;
+  z-index: 2;
+
+  left: 16px;
+  bottom: 16px;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+
+  background: rgba(5, 13, 25, 0.88);
+  color: #ffffff;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================================
+   VEHICLE INTRODUCTION
+   ========================================================= */
+
+.catalog-detail-page .catalog-detail-intro {
+  min-width: 0;
+  padding: 10px 0;
+}
+
+.catalog-detail-page .catalog-detail-intro .eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+
+  color: var(--catalog-accent);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.catalog-detail-page .catalog-detail-intro h1 {
+  margin: 7px 0 12px;
+
+  color: var(--text-primary);
+
+  font-size: clamp(30px, 3vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.catalog-detail-page .catalog-detail-intro > p {
+  max-width: 650px;
+
+  margin: 0;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Vehicle price */
+
+.catalog-detail-page .catalog-detail-price {
+  margin-top: 25px;
+
+  color: var(--text-primary);
+
+  font-size: clamp(25px, 2.5vw, 31px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.catalog-detail-page .catalog-price-caption {
+  display: block;
+  margin-top: 5px;
+
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Model year and category */
+
+.catalog-detail-page .catalog-model-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 21px;
+}
+
+.catalog-detail-page .catalog-model-meta span {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 12px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   DETAILS LAYOUT
+   ========================================================= */
+
+.catalog-detail-page .catalog-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+
+  gap: 30px;
+  align-items: start;
+}
+
+/* =========================================================
+   SPECIFICATIONS
+   ========================================================= */
+
+.catalog-detail-page .catalog-specifications {
+  min-width: 0;
+}
+
+.catalog-detail-page .catalog-section-heading {
+  margin-bottom: 19px;
+}
+
+.catalog-detail-page .catalog-section-heading .eyebrow {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--catalog-accent);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.catalog-detail-page .catalog-section-heading h2,
+.catalog-detail-page .catalog-features h2 {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+/* Specification grid */
+
+.catalog-detail-page .catalog-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  border-top: 1px solid var(--border-color);
+}
+
+/* Individual specification */
+
+.catalog-detail-page .catalog-spec-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+
+  min-width: 0;
+  min-height: 67px;
+
+  padding: 14px 11px;
+
+  border-bottom: 1px solid var(--border-color);
+
+  transition: background 0.2s ease;
+}
+
+.catalog-detail-page .catalog-spec-item:hover {
+  background: var(--surface-hover);
+}
+
+.catalog-detail-page .catalog-spec-item span {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.catalog-detail-page .catalog-spec-item strong {
+  color: var(--text-primary);
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* No specifications */
+
+.catalog-detail-page .catalog-no-data {
+  padding: 20px;
+
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* =========================================================
+   FEATURES AND EQUIPMENT
+   ========================================================= */
+
+.catalog-detail-page .catalog-features {
+  margin-top: 34px;
+}
+
+.catalog-detail-page .catalog-feature-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+  margin-top: 19px;
+}
+
+.catalog-detail-page .catalog-feature-list > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 12px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+
+  background: var(--card-background);
+  color: var(--text-secondary);
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.catalog-detail-page .catalog-feature-list > div:hover {
+  border-color: var(--catalog-accent);
+  background: var(--surface-hover);
+}
+
+.catalog-detail-page .catalog-feature-list svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #29976c;
+}
+
+/* =========================================================
+   PURCHASE / CONFIGURATION PANEL
+   ========================================================= */
+
+.catalog-detail-page .catalog-purchase-panel {
+  position: sticky;
+  top: 24px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 24px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+
+  background: var(--card-background);
+  box-shadow: var(--purchase-shadow);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.catalog-detail-page .catalog-purchase-panel:hover {
+  border-color: var(--catalog-accent);
+}
+
+/* Panel eyebrow */
+
+.catalog-detail-page .catalog-purchase-panel > .eyebrow {
+  display: block;
+
+  color: var(--catalog-accent);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Panel heading */
+
+.catalog-detail-page .catalog-purchase-panel h2 {
+  margin: 10px 0 24px;
+
+  color: var(--text-primary);
+
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   SELECT OPTIONS
+   ========================================================= */
+
+.catalog-detail-page .catalog-option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  margin-bottom: 19px;
+}
+
+.catalog-detail-page .catalog-option-group label {
+  color: var(--text-primary);
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.catalog-detail-page .catalog-option-group select {
+  width: 100%;
+  min-height: 43px;
+
+  padding: 10px 12px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.catalog-detail-page .catalog-option-group select:hover {
+  border-color: var(--catalog-accent);
+}
+
+.catalog-detail-page .catalog-option-group select:focus {
+  border-color: var(--catalog-accent);
+  box-shadow: 0 0 0 3px rgba(22, 143, 255, 0.13);
+}
+
+.catalog-detail-page .catalog-option-group select option {
+  background: var(--card-background);
+  color: var(--text-primary);
+}
+
+/* =========================================================
+   PURCHASE SUMMARY
+   ========================================================= */
+
+.catalog-detail-page .catalog-purchase-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+
+  gap: 14px 10px;
+
+  padding: 17px 0;
+  margin-top: 7px;
+
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.catalog-detail-page .catalog-purchase-summary span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.catalog-detail-page .catalog-purchase-summary strong {
+  color: var(--text-primary);
+
+  font-size: 11px;
+  font-weight: 700;
+  text-align: right;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PURCHASE BUTTON
+   ========================================================= */
+
+.catalog-detail-page .catalog-purchase-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 46px;
+
+  margin-top: 20px;
+  padding: 12px 16px;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  background: var(--catalog-accent);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.catalog-detail-page .catalog-purchase-button:hover:not(:disabled) {
+  background: var(--catalog-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(22, 143, 255, 0.2);
+}
+
+.catalog-detail-page .catalog-purchase-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.catalog-detail-page .catalog-purchase-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Payment note */
+
+.catalog-detail-page .catalog-payment-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+
+  margin: 14px 0 0;
+
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.catalog-detail-page .catalog-payment-note svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   PURCHASE ERROR
+   ========================================================= */
+
+.catalog-detail-page .catalog-purchase-error {
+  padding: 12px;
+  margin-top: 15px;
+
+  border: 1px solid rgba(220, 70, 70, 0.25);
+  border-radius: 6px;
+
+  background: rgba(220, 70, 70, 0.09);
+  color: #dc5555;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+html[data-theme="dark"] .catalog-detail-page .catalog-purchase-error {
+  background: rgba(239, 83, 83, 0.12);
+  color: #ff9292;
+}
+
+/* =========================================================
+   PURCHASE SUCCESS
+   ========================================================= */
+
+.catalog-detail-page .catalog-purchase-success {
+  padding-top: 20px;
+  text-align: center;
+}
+
+.catalog-detail-page .catalog-purchase-success > svg {
+  color: #29976c;
+}
+
+.catalog-detail-page .catalog-purchase-success h3 {
+  margin: 12px 0 9px;
+
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.catalog-detail-page .catalog-purchase-success p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.catalog-detail-page .catalog-purchase-success p strong {
+  color: var(--text-primary);
+}
+
+/* =========================================================
+   LOADING SPINNER
+   ========================================================= */
+
+.catalog-detail-page .catalog-spinner {
+  animation: catalog-spin 1s linear infinite;
+}
+
+@keyframes catalog-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.catalog-detail-page button:focus-visible,
+.catalog-detail-page select:focus-visible {
+  outline: 2px solid var(--catalog-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .catalog-detail-page .catalog-detail-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 22px;
+  }
+
+  .catalog-detail-page .catalog-purchase-panel {
+    padding: 20px;
+  }
+
+  .catalog-detail-page .catalog-detail-hero {
+    gap: 23px;
+  }
+
+  .catalog-detail-page .catalog-detail-image {
+    height: 310px;
+  }
+}
+
+@media (max-width: 900px) {
+  .catalog-detail-page .catalog-detail-hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .catalog-detail-page .catalog-detail-image {
+    height: 350px;
+  }
+
+  .catalog-detail-page .catalog-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-detail-page .catalog-purchase-panel {
+    position: static;
+    max-width: none;
+  }
+
+  .catalog-detail-page .catalog-detail-intro {
+    padding: 4px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog-detail-page {
+    padding-bottom: 30px;
+  }
+
+  .catalog-detail-page .catalog-detail-image {
+    height: 250px;
+    border-radius: 9px;
+  }
+
+  .catalog-detail-page .catalog-detail-intro h1 {
+    font-size: 29px;
+  }
+
+  .catalog-detail-page .catalog-detail-price {
+    font-size: 26px;
+  }
+
+  .catalog-detail-page .catalog-spec-grid,
+  .catalog-detail-page .catalog-feature-list {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-detail-page .catalog-purchase-panel {
+    padding: 19px;
+  }
+
+  .catalog-detail-page .catalog-section-heading h2,
+  .catalog-detail-page .catalog-features h2 {
+    font-size: 19px;
+  }
+
+  .catalog-detail-page .catalog-image-label {
+    left: 11px;
+    bottom: 11px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .catalog-detail-page .catalog-detail-image {
+    height: 215px;
+  }
+
+  .catalog-detail-page .catalog-model-meta {
+    gap: 7px;
+  }
+
+  .catalog-detail-page .catalog-purchase-summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  }
+}

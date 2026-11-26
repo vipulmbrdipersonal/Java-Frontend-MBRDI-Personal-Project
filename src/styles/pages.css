@@ -1,0 +1,892 @@
+
+.heading-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.form-panel,
+.search-panel {
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  background: rgba(20, 30, 42, 0.88);
+}
+
+.form-panel {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-panel h2 {
+  margin-bottom: 8px;
+  font-family: Montserrat, sans-serif;
+  font-size: 18px;
+}
+
+.form-panel label {
+  color: #b6c1cc;
+  font-size: 11px;
+}
+
+.form-panel input,
+.search-panel input {
+  min-height: 43px;
+  width: 100%;
+  border: 1px solid rgba(220, 230, 240, 0.15);
+  border-radius: 5px;
+  outline: none;
+  padding: 0 12px;
+  background: rgba(5, 10, 16, 0.5);
+  font-size: 12px;
+}
+
+.form-panel input:focus,
+.search-panel input:focus {
+  border-color: #aabccd;
+}
+
+.form-panel .primary-button {
+  align-self: flex-start;
+  margin-top: 9px;
+}
+
+.search-panel {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #9cabb9;
+}
+
+.search-panel input {
+  flex: 1;
+}
+
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.catalog-art {
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(140, 170, 198, 0.2), transparent 42%),
+    linear-gradient(135deg, #27394d, #121c28);
+}
+
+.catalog-art span {
+  color: #a9b8c7;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.catalog-art strong {
+  color: #f2f5f7;
+  font-family: Montserrat, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.catalog-details {
+  padding: 18px;
+}
+
+.catalog-details h3 {
+  margin-bottom: 7px;
+  font-size: 15px;
+}
+
+.catalog-details p {
+  color: #8f9eae;
+  font-size: 11px;
+}
+
+.catalog-details > span {
+  color: #c4d1dd;
+  font-size: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(20, 30, 42, 0.8);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table th {
+  padding: 15px 17px;
+  color: #9eacba;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.data-table td {
+  border-top: 1px solid var(--border);
+  padding: 15px 17px;
+  color: #c7d0d9;
+  font-size: 12px;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.telemetry-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  background: rgba(20, 30, 42, 0.85);
+}
+
+.telemetry-field {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+.telemetry-field:last-child {
+  border-bottom: 0;
+}
+
+.telemetry-field span {
+  color: #8f9dad;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.telemetry-field strong {
+  max-width: 65%;
+  overflow-wrap: anywhere;
+  color: #e0e7ee;
+  font-size: 11px;
+  text-align: right;
+}
+
+.health-result {
+  max-width: 430px;
+  margin: 25px 0;
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  color: #b9c8d6;
+  background: rgba(20, 30, 42, 0.85);
+}
+
+.notification-card.is-read {
+  opacity: 0.65;
+}
+
+.notification-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.notification-content strong {
+  color: #e7edf3;
+  font-size: 13px;
+}
+
+.notification-content p {
+  margin: 7px 0;
+  color: #a0adba;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.notification-content span {
+  color: #778798;
+  font-size: 10px;
+}
+
+.not-found {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+}
+
+.not-found > svg {
+  color: #b9c8d6;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(25px, 4vw, 38px);
+}
+
+.not-found p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .heading-actions {
+    width: 100%;
+  }
+
+  .search-panel {
+    flex-wrap: wrap;
+  }
+
+  .search-panel input {
+    min-width: 60%;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notification-card {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* =========================================
+   SETTINGS PROFILE PHOTO
+========================================= */
+
+.settings-photo-section {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.settings-profile-avatar {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid rgba(213, 180, 106, 0.45);
+  border-radius: 50%;
+  color: #172333;
+  background: linear-gradient(145deg, #f0f3f6, #aebdcd);
+  box-shadow: 0 0 25px rgba(213, 180, 106, 0.08);
+}
+
+.settings-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.settings-profile-avatar span {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.settings-photo-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.settings-upload-button,
+.settings-remove-button {
+  min-height: 39px;
+  font-size: 11px;
+}
+
+.settings-photo-hint {
+  width: 100%;
+  color: #8292a3;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.settings-remove-button {
+  color: #f0a0a5;
+  border-color: rgba(241, 124, 124, 0.22);
+}
+
+.settings-remove-button:hover:not(:disabled) {
+  color: #ffc0c3;
+  border-color: rgba(241, 124, 124, 0.45);
+  background: rgba(120, 38, 38, 0.15);
+}
+
+.settings-photo-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.settings-photo-message.success {
+  border-color: rgba(102, 198, 154, 0.25);
+  color: #9ad8b5;
+  background: rgba(75, 150, 110, 0.09);
+}
+
+.settings-photo-message.error {
+  border-color: rgba(241, 124, 124, 0.28);
+  color: #ffb1b1;
+  background: rgba(120, 38, 38, 0.13);
+}
+
+.settings-photo-message span {
+  flex: 1;
+}
+
+.settings-photo-message button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 3px;
+  color: inherit;
+  background: transparent;
+}
+
+/* =========================================
+   SETTINGS PHOTO RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+  .settings-profile-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .settings-photo-section {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .settings-profile-avatar {
+    width: 85px;
+    height: 85px;
+  }
+
+  .settings-photo-actions {
+    gap: 8px;
+  }
+
+  .settings-profile-details {
+    width: 100%;
+  }
+}
+
+
+
+/* =========================================================
+   SETTINGS PAGE — PERSONAL DETAILS & PASSWORD
+   Mercedes-Benz Vehicle Intelligence
+========================================================= */
+
+/* Main settings page */
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.settings-page .dashboard-section {
+  width: 100%;
+}
+
+/* Section descriptions */
+
+.settings-page .section-heading p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   PROFILE CARD
+========================================================= */
+
+.settings-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-bg);
+}
+
+.settings-photo-section {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.settings-profile-avatar {
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid rgba(213, 180, 106, 0.55);
+  border-radius: 50%;
+  background: rgba(213, 180, 106, 0.1);
+  color: var(--text-primary);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.settings-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.settings-photo-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.settings-upload-button,
+.settings-remove-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.settings-photo-hint {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.settings-profile-details {
+  min-width: 0;
+  padding-left: 28px;
+  border-left: 1px solid var(--border);
+}
+
+.settings-profile-details h3 {
+  margin: 0 0 7px;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.settings-profile-details p {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.settings-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   SETTINGS OPTION LIST
+========================================================= */
+
+.settings-option-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-bg);
+}
+
+.settings-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 21px 23px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-option:last-child {
+  border-bottom: none;
+}
+
+.settings-option-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: rgba(213, 180, 106, 0.08);
+  color: var(--accent);
+}
+
+.settings-option > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-option strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.settings-option p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.settings-option-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* =========================================================
+   PERSONAL DETAILS FORM
+========================================================= */
+
+.settings-edit-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-edit-form .settings-option {
+  align-items: flex-start;
+}
+
+.settings-input {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: 44px;
+  margin-top: 15px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--input-bg, rgba(255, 255, 255, 0.035));
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-input::placeholder {
+  color: var(--text-muted);
+}
+
+.settings-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(213, 180, 106, 0.12);
+}
+
+.settings-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   PASSWORD FORM
+========================================================= */
+
+.settings-password-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-bg);
+}
+
+.settings-password-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.settings-password-field label {
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.settings-password-input-wrapper > svg:first-child {
+  position: absolute;
+  left: 13px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.settings-password-input-wrapper input {
+  width: 100%;
+  height: 46px;
+  padding: 0 45px 0 42px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--input-bg, rgba(255, 255, 255, 0.035));
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-password-input-wrapper input::placeholder {
+  color: var(--text-muted);
+}
+
+.settings-password-input-wrapper input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(213, 180, 106, 0.12);
+}
+
+.settings-password-input-wrapper input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.settings-password-input-wrapper button {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.settings-password-input-wrapper button:hover {
+  color: var(--accent);
+}
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.settings-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  grid-column: 1 / -1;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.settings-form-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 0 21px;
+}
+
+.settings-form-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   SUCCESS / ERROR MESSAGES
+========================================================= */
+
+.settings-photo-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.settings-photo-message span {
+  flex: 1;
+}
+
+.settings-photo-message.success {
+  border-color: rgba(70, 180, 120, 0.3);
+  background: rgba(70, 180, 120, 0.08);
+  color: #75d49a;
+}
+
+.settings-photo-message.error {
+  border-color: rgba(235, 90, 90, 0.3);
+  background: rgba(235, 90, 90, 0.08);
+  color: #f18d8d;
+}
+
+.settings-photo-message button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.settings-photo-message button:hover {
+  opacity: 1;
+}
+
+/* =========================================================
+   RESPONSIVE SETTINGS
+========================================================= */
+
+@media (max-width: 900px) {
+  .settings-profile-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings-profile-details {
+    width: 100%;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--border);
+    border-left: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .settings-password-form {
+    grid-template-columns: 1fr;
+    padding: 19px;
+    gap: 19px;
+  }
+
+  .settings-form-actions {
+    grid-column: 1;
+  }
+
+  .settings-photo-section {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings-photo-actions {
+    width: 100%;
+  }
+
+  .settings-photo-actions button {
+    flex: 1;
+  }
+
+  .settings-option {
+    padding: 17px;
+    gap: 12px;
+  }
+
+  .settings-input {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .settings-form-actions {
+    justify-content: stretch;
+  }
+
+  .settings-form-actions button {
+    width: 100%;
+  }
+
+  .settings-profile-card {
+    padding: 18px;
+  }
+
+  .settings-profile-avatar {
+    width: 88px;
+    height: 88px;
+    font-size: 25px;
+  }
+}

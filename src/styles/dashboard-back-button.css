@@ -1,0 +1,150 @@
+
+.dashboard-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 38px;
+  padding: 8px 15px;
+
+  margin-bottom: 16px;
+
+  border: 1px solid var(--app-border, #d7dce2);
+  border-radius: 5px;
+
+  background: var(--app-card, #ffffff);
+  color: var(--app-text, #252a30);
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dashboard-back-button:hover {
+  background: #111820;
+  border-color: #00a3e0;
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+.dashboard-back-button:focus-visible {
+  outline: 2px solid #00a3e0;
+  outline-offset: 3px;
+}
+
+.dashboard-back-button svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .dashboard-back-button {
+    min-height: 36px;
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+}
+
+
+
+/* =========================================================
+   MERCEDES-BENZ — DASHBOARD BACK BUTTON
+   Supports Light Mode + Dark Mode
+========================================================= */
+
+.dashboard-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 38px;
+  padding: 8px 15px;
+  margin-bottom: 16px;
+
+  border: 1px solid var(--app-border, #aeb8c2);
+  border-radius: 6px;
+
+  background: var(--app-card, #ffffff);
+  color: var(--app-text, #202830);
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Hover */
+.dashboard-back-button:hover {
+  background: #111820;
+  border-color: #00a3e0;
+  color: #ffffff;
+
+  transform: translateX(-2px);
+
+  box-shadow: 0 4px 12px rgba(0, 163, 224, 0.18);
+}
+
+/* Light Theme */
+[data-theme="light"] .dashboard-back-button,
+.light-theme .dashboard-back-button {
+  background: #ffffff;
+  color: #202830;
+  border-color: #c5cdd5;
+}
+
+/* Dark Theme */
+[data-theme="dark"] .dashboard-back-button,
+.dark-theme .dashboard-back-button {
+  background: #202a35;
+  color: #f1f5f9;
+  border-color: #526171;
+}
+
+/* Dark Theme Hover */
+[data-theme="dark"] .dashboard-back-button:hover,
+.dark-theme .dashboard-back-button:hover {
+  background: #00a3e0;
+  border-color: #00a3e0;
+  color: #ffffff;
+}
+
+/* Focus */
+.dashboard-back-button:focus-visible {
+  outline: 2px solid #00a3e0;
+  outline-offset: 3px;
+}
+
+/* Icons */
+.dashboard-back-button svg {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .dashboard-back-button {
+    min-height: 36px;
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+}

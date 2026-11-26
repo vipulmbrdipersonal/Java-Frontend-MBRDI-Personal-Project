@@ -1,0 +1,44 @@
+.purchases-page .table-wrap {
+  overflow: auto;
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow);
+}
+
+.purchases-page .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--app-text);
+}
+
+.purchases-page .data-table th {
+  color: var(--app-muted);
+  background: var(--app-surface-muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.purchases-page .data-table th,
+.purchases-page .data-table td {
+  border-bottom: 1px solid var(--app-border);
+  padding: 15px 17px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.purchases-page .data-table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.purchases-page .data-table tbody tr:hover {
+  background: var(--app-hover);
+}
+
+.purchases-page .empty-state {
+  border-color: var(--app-border);
+  color: var(--app-muted);
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow);
+}

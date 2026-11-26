@@ -1,0 +1,681 @@
+
+/* =========================================================
+   MERCEDES-BENZ — GLOBAL THEME SYSTEM
+   Light and Dark theme support
+========================================================= */
+
+/* ---------- DARK THEME ---------- */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #080d16;
+  --panel: #111a29;
+  --panel-light: #192438;
+  --border: #29364a;
+
+  --muted: #a5b0c0;
+  --white: #f5f7fa;
+  --silver: #d0d7e2;
+
+  --blue: #1687e8;
+  --green: #24bd83;
+  --amber: #f0ad3d;
+  --danger: #ed5b65;
+
+  --app-bg: #080d16;
+  --surface: #111a29;
+  --surface-secondary: #192438;
+  --text-primary: #f5f7fa;
+  --text-secondary: #a5b0c0;
+  --input-bg: #0c1422;
+  --input-text: #f5f7fa;
+  --input-border: #35445b;
+  --table-hover: #1b293e;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- LIGHT THEME ---------- */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f3f5f8;
+  --panel: #ffffff;
+  --panel-light: #f7f9fc;
+  --border: #dce2ea;
+
+  --muted: #596579;
+  --white: #172033;
+  --silver: #344054;
+
+  --blue: #0868b5;
+  --green: #087b55;
+  --amber: #996000;
+  --danger: #c62835;
+
+  --app-bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-secondary: #f7f9fc;
+  --text-primary: #172033;
+  --text-secondary: #596579;
+  --input-bg: #ffffff;
+  --input-text: #172033;
+  --input-border: #aeb9c8;
+  --table-hover: #edf3f9;
+  --shadow: 0 6px 22px rgba(31, 45, 61, 0.08);
+}
+
+/* ---------- GLOBAL PAGE ---------- */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--app-bg) !important;
+  color: var(--text-primary) !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.app-shell,
+.app-main,
+.page-content,
+.dashboard-page,
+.content-page,
+.settings-page {
+  color: var(--text-primary);
+}
+
+/* ---------- TEXT ---------- */
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] p,
+:root[data-theme="light"] span,
+:root[data-theme="light"] label,
+:root[data-theme="light"] small,
+:root[data-theme="light"] li,
+:root[data-theme="light"] td,
+:root[data-theme="light"] th {
+  color: inherit;
+}
+
+:root[data-theme="light"] h1,
+:root[data-theme="light"] h2,
+:root[data-theme="light"] h3,
+:root[data-theme="light"] h4,
+:root[data-theme="light"] h5,
+:root[data-theme="light"] h6,
+:root[data-theme="light"] strong,
+:root[data-theme="light"] b {
+  color: #172033;
+}
+
+:root[data-theme="light"] p,
+:root[data-theme="light"] small,
+:root[data-theme="light"] .muted,
+:root[data-theme="light"] .settings-photo-hint,
+:root[data-theme="light"] .settings-otp-notice,
+:root[data-theme="light"] .settings-preference-notice {
+  color: #526075;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+:root[data-theme="light"] .sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid #dce2ea !important;
+  color: #172033 !important;
+  box-shadow: 3px 0 18px rgba(20, 35, 55, 0.04);
+}
+
+:root[data-theme="light"] .sidebar a,
+:root[data-theme="light"] .sidebar button,
+:root[data-theme="light"] .sidebar-link {
+  color: #344054 !important;
+}
+
+:root[data-theme="light"] .sidebar a:hover,
+:root[data-theme="light"] .sidebar-link:hover {
+  background: #edf3f9 !important;
+  color: #075b9e !important;
+}
+
+:root[data-theme="light"] .sidebar .active,
+:root[data-theme="light"] .sidebar-link.active {
+  background: #e4f1fc !important;
+  color: #075b9e !important;
+}
+
+/* ---------- TOPBAR ---------- */
+
+:root[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-bottom: 1px solid #dce2ea !important;
+  color: #172033 !important;
+  box-shadow: 0 3px 12px rgba(20, 35, 55, 0.04);
+}
+
+:root[data-theme="light"] .topbar *,
+:root[data-theme="light"] .topbar-heading,
+:root[data-theme="light"] .topbar-search {
+  color: #172033;
+}
+
+:root[data-theme="light"] .topbar button:hover {
+  background: #edf3f9;
+}
+
+/* ---------- CARDS AND PANELS ---------- */
+
+:root[data-theme="light"] .dashboard-section,
+:root[data-theme="light"] .stat-card,
+:root[data-theme="light"] .vehicle-card,
+:root[data-theme="light"] .health-card,
+:root[data-theme="light"] .catalog-card,
+:root[data-theme="light"] .settings-profile-card,
+:root[data-theme="light"] .settings-panel,
+:root[data-theme="light"] .settings-preferences,
+:root[data-theme="light"] .form-panel,
+:root[data-theme="light"] .search-panel,
+:root[data-theme="light"] .dashboard-card,
+:root[data-theme="light"] .content-card {
+  background: #ffffff !important;
+  border-color: #dce2ea !important;
+  color: #172033 !important;
+  box-shadow: var(--shadow);
+}
+
+:root[data-theme="light"] .section-heading h2,
+:root[data-theme="light"] .settings-card-title h3,
+:root[data-theme="light"] .settings-preference-info h3 {
+  color: #172033 !important;
+}
+
+/* ---------- FORMS AND INPUTS ---------- */
+
+:root[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] select {
+  background: #ffffff !important;
+  color: #172033 !important;
+  border-color: #aeb9c8 !important;
+}
+
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder {
+  color: #778397 !important;
+  opacity: 1;
+}
+
+:root[data-theme="light"] input:focus,
+:root[data-theme="light"] textarea:focus,
+:root[data-theme="light"] select:focus {
+  border-color: #0868b5 !important;
+  outline-color: rgba(8, 104, 181, 0.2);
+}
+
+:root[data-theme="light"] input:disabled {
+  background: #edf1f5 !important;
+  color: #596579 !important;
+  opacity: 1;
+}
+
+:root[data-theme="light"] option {
+  background: #ffffff;
+  color: #172033;
+}
+
+/* ---------- TABLES ---------- */
+
+:root[data-theme="light"] table {
+  color: #172033 !important;
+}
+
+:root[data-theme="light"] th {
+  background: #edf1f6 !important;
+  color: #344054 !important;
+}
+
+:root[data-theme="light"] td {
+  color: #344054 !important;
+  border-color: #dce2ea !important;
+}
+
+:root[data-theme="light"] tbody tr:hover {
+  background: #edf3f9 !important;
+}
+
+/* ---------- DROPDOWNS ---------- */
+
+:root[data-theme="light"] .profile-dropdown,
+:root[data-theme="light"] .user-dropdown,
+:root[data-theme="light"] .dropdown-menu,
+:root[data-theme="light"] .notification-dropdown {
+  background: #ffffff !important;
+  border: 1px solid #dce2ea !important;
+  color: #172033 !important;
+  box-shadow: 0 12px 30px rgba(20, 35, 55, 0.14);
+}
+
+:root[data-theme="light"] .profile-dropdown *,
+:root[data-theme="light"] .user-dropdown *,
+:root[data-theme="light"] .dropdown-menu *,
+:root[data-theme="light"] .notification-dropdown * {
+  color: #344054;
+}
+
+/* ---------- SETTINGS ---------- */
+
+:root[data-theme="light"] .settings-preference-item,
+:root[data-theme="light"] .settings-preference-divider {
+  border-color: #dce2ea !important;
+}
+
+:root[data-theme="light"] .settings-preference-icon {
+  background: #eaf3fc !important;
+  color: #0868b5 !important;
+}
+
+:root[data-theme="light"] .settings-switch-slider {
+  background: #aeb9c8;
+}
+
+:root[data-theme="light"] .settings-switch input:checked
+  + .settings-switch-slider {
+  background: #087b55;
+}
+
+:root[data-theme="light"] .settings-password-note {
+  background: #eaf3fc !important;
+  color: #075b9e !important;
+}
+
+/* ---------- BUTTONS ---------- */
+
+:root[data-theme="light"] .secondary-button {
+  background: #edf1f6 !important;
+  color: #263449 !important;
+  border: 1px solid #d0d8e2 !important;
+}
+
+:root[data-theme="light"] .secondary-button:hover {
+  background: #e1e9f2 !important;
+}
+
+:root[data-theme="light"] .danger-button {
+  color: #ffffff !important;
+}
+
+/* ---------- LINKS ---------- */
+
+:root[data-theme="light"] a {
+  color: #075b9e;
+}
+
+:root[data-theme="light"] a:hover {
+  color: #034575;
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 850px) {
+  :root[data-theme="light"] .sidebar {
+    box-shadow: 8px 0 28px rgba(20, 35, 55, 0.12);
+  }
+}
+
+
+/* ---------- TOPBAR THEME TOGGLE ---------- */
+
+.theme-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.theme-toggle-button:hover {
+  border-color: var(--blue);
+  background: var(--panel-light);
+  color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-button svg {
+  flex-shrink: 0;
+}
+
+:root[data-theme="light"] .theme-toggle-button {
+  background: #ffffff;
+  color: #263449;
+  border-color: #cbd5e1;
+}
+
+:root[data-theme="light"] .theme-toggle-button:hover {
+  background: #eaf3fc;
+  color: #075b9e;
+  border-color: #0868b5;
+}
+
+@media (max-width: 600px) {
+  .theme-toggle-button {
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+  }
+
+  .theme-toggle-button span {
+    display: none;
+  }
+}
+
+/* =========================================================
+   MERCEDES-BENZ THEME SLIDING SWITCH
+========================================================= */
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 11px;
+  min-height: 38px;
+
+  border: 1px solid var(--border);
+  border-radius: 30px;
+
+  background: var(--surface);
+  color: var(--text-primary);
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.theme-switch:hover {
+  border-color: var(--blue);
+}
+
+.theme-switch-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.theme-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  width: 42px;
+  height: 23px;
+  padding: 3px;
+
+  border-radius: 30px;
+  background: #89919d;
+
+  transition: background 0.25s ease;
+}
+
+.theme-switch-track.active {
+  background: #1686d9;
+}
+
+.theme-switch-thumb {
+  display: block;
+  width: 17px;
+  height: 17px;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.theme-switch-track.active .theme-switch-thumb {
+  transform: translateX(19px);
+}
+
+.theme-switch-status {
+  min-width: 23px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   MERCEDES-BENZ LOGO AREA
+   Keep this area dark in BOTH themes.
+========================================================= */
+
+.sidebar-brand {
+  background: linear-gradient(
+    135deg,
+    #172330 0%,
+    #0c141e 100%
+  ) !important;
+
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-brand img {
+  filter: brightness(0) invert(1) !important;
+}
+
+.sidebar-brand * {
+  color: #ffffff !important;
+}
+
+/* Keep logo area dark in light theme as well */
+:root[data-theme="light"] .sidebar-brand {
+  background: linear-gradient(
+    135deg,
+    #172330 0%,
+    #0c141e 100%
+  ) !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .sidebar-brand img {
+  filter: brightness(0) invert(1) !important;
+}
+
+:root[data-theme="light"] .sidebar-brand * {
+  color: #ffffff !important;
+}
+
+/* Responsive switch */
+@media (max-width: 600px) {
+  .theme-switch {
+    gap: 7px;
+    padding: 6px 8px;
+  }
+
+  .theme-switch-label {
+    font-size: 11px;
+  }
+}
+/* =========================================================
+   SHARED INTERACTION + SURFACE POLISH
+   These tokens keep shared page elements legible in either theme.
+========================================================= */
+
+:root[data-theme="light"] .content-page,
+:root[data-theme="light"] .dashboard-page,
+:root[data-theme="light"] .settings-page {
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] .dashboard-section,
+:root[data-theme="light"] .form-panel,
+:root[data-theme="light"] .settings-panel,
+:root[data-theme="light"] .settings-profile-card,
+:root[data-theme="light"] .settings-preferences,
+:root[data-theme="light"] .vehicle-card,
+:root[data-theme="light"] .catalog-card,
+:root[data-theme="light"] .notification-card,
+:root[data-theme="light"] .table-wrap {
+  color: var(--app-text);
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+:root[data-theme="dark"] .dashboard-section,
+:root[data-theme="dark"] .form-panel,
+:root[data-theme="dark"] .settings-panel,
+:root[data-theme="dark"] .settings-profile-card,
+:root[data-theme="dark"] .settings-preferences,
+:root[data-theme="dark"] .vehicle-card,
+:root[data-theme="dark"] .catalog-card,
+:root[data-theme="dark"] .notification-card,
+:root[data-theme="dark"] .table-wrap {
+  color: var(--app-text);
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+:root[data-theme] .content-page button:not(:disabled),
+:root[data-theme] .dashboard-page button:not(:disabled),
+:root[data-theme] .settings-page button:not(:disabled) {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+:root[data-theme] .content-page button:not(:disabled):focus-visible,
+:root[data-theme] .dashboard-page button:not(:disabled):focus-visible,
+:root[data-theme] .settings-page button:not(:disabled):focus-visible,
+:root[data-theme] .content-page a:focus-visible,
+:root[data-theme] .dashboard-page a:focus-visible,
+:root[data-theme] .settings-page a:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}
+
+:root[data-theme] .content-page input,
+:root[data-theme] .content-page select,
+:root[data-theme] .content-page textarea,
+:root[data-theme] .settings-page input,
+:root[data-theme] .settings-page select,
+:root[data-theme] .settings-page textarea {
+  color: var(--app-text);
+  border-color: var(--app-border);
+  background-color: var(--app-input);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+:root[data-theme] .content-page input:focus,
+:root[data-theme] .content-page select:focus,
+:root[data-theme] .content-page textarea:focus,
+:root[data-theme] .settings-page input:focus,
+:root[data-theme] .settings-page select:focus,
+:root[data-theme] .settings-page textarea:focus {
+  border-color: var(--app-accent);
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--app-focus);
+}
+
+:root[data-theme="light"] .content-page .page-heading p,
+:root[data-theme="light"] .dashboard-page .page-heading p,
+:root[data-theme="light"] .settings-page .page-heading p {
+  color: var(--app-muted);
+}
+
+:root[data-theme="light"] .content-page .eyebrow,
+:root[data-theme="light"] .dashboard-page .eyebrow,
+:root[data-theme="light"] .settings-page .eyebrow {
+  color: #65717f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme] *,
+  :root[data-theme] *::before,
+  :root[data-theme] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   LOGIN PAGE — THEME ISOLATION FIX
+   Keep authentication fields dark in BOTH themes.
+========================================================= */
+
+/* Light theme */
+:root[data-theme="light"] .login-page .auth-card .auth-input-wrap {
+    background: #0a1322 !important;
+    border: 1px solid #35445b !important;
+}
+
+:root[data-theme="light"] .login-page .auth-card .auth-input-wrap input,
+:root[data-theme="light"] .login-page .auth-card .auth-input-wrap input:not([type="checkbox"]):not([type="radio"]) {
+    background: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+    border: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+:root[data-theme="light"] .login-page .auth-card .auth-input-wrap input::placeholder {
+    color: #a9b7ca !important;
+    -webkit-text-fill-color: #a9b7ca !important;
+    opacity: 1 !important;
+}
+
+:root[data-theme="light"] .login-page .auth-card .auth-input-wrap input:-webkit-autofill,
+:root[data-theme="light"] .login-page .auth-card .auth-input-wrap input:-webkit-autofill:hover,
+:root[data-theme="light"] .login-page .auth-card .auth-input-wrap input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0 1000px #0a1322 inset !important;
+    box-shadow: 0 0 0 1000px #0a1322 inset !important;
+}
+
+:root[data-theme="light"] .login-page .auth-card .auth-input-wrap svg,
+:root[data-theme="light"] .login-page .auth-card .password-toggle {
+    color: #c6d4e5 !important;
+}
+
+/* Dark theme — preserve the same authentication appearance */
+:root[data-theme="dark"] .login-page .auth-card .auth-input-wrap input {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+}
+
+:root[data-theme="dark"] .login-page .auth-card .auth-input-wrap input::placeholder {
+    color: #a9b7ca !important;
+    -webkit-text-fill-color: #a9b7ca !important;
+    opacity: 1 !important;
+}
+

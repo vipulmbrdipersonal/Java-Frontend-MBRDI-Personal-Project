@@ -1,0 +1,729 @@
+
+/* =========================================
+   MERCEDES-BENZ — MY VEHICLES PAGE
+========================================= */
+
+.vehicles-page {
+  --vehicles-text: #17243a;
+  --vehicles-muted: #627187;
+  --vehicles-border: #d8e0e9;
+  --vehicles-surface: #ffffff;
+  --vehicles-surface-secondary: #f1f4f8;
+  --vehicles-input: #ffffff;
+  --vehicles-accent: #087fe5;
+  --vehicles-accent-hover: #006ac7;
+  --vehicles-shadow: 0 8px 24px rgba(19, 38, 64, 0.06);
+
+  padding-bottom: 44px;
+  color: var(--vehicles-text);
+}
+
+/* =========================================
+   THEME VARIABLES
+========================================= */
+
+html[data-theme="light"] .vehicles-page {
+  --vehicles-text: #17243a;
+  --vehicles-muted: #627187;
+  --vehicles-border: #d8e0e9;
+  --vehicles-surface: #ffffff;
+  --vehicles-surface-secondary: #f1f4f8;
+  --vehicles-input: #ffffff;
+  --vehicles-accent: #087fe5;
+  --vehicles-accent-hover: #006ac7;
+  --vehicles-shadow: 0 8px 24px rgba(19, 38, 64, 0.06);
+}
+
+html[data-theme="dark"] .vehicles-page {
+  --vehicles-text: #f2f6fc;
+  --vehicles-muted: #a9b8cb;
+  --vehicles-border: #304157;
+  --vehicles-surface: #111d2d;
+  --vehicles-surface-secondary: #1a293d;
+  --vehicles-input: #0d1725;
+  --vehicles-accent: #168bfa;
+  --vehicles-accent-hover: #43a2ff;
+  --vehicles-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.vehicles-page .page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.vehicles-page .page-heading h1 {
+  margin: 9px 0 5px;
+  color: var(--vehicles-text);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.vehicles-page .page-heading p {
+  margin: 0;
+  color: var(--vehicles-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.vehicles-page .eyebrow {
+  color: var(--vehicles-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   HEADING ACTIONS
+========================================= */
+
+.vehicles-page .heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.vehicles-page .heading-actions button {
+  min-height: 42px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.vehicles-page .heading-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.vehicles-page .heading-actions button:focus-visible,
+.vehicles-page .form-panel button:focus-visible {
+  outline: 2px solid var(--vehicles-accent);
+  outline-offset: 3px;
+}
+
+.vehicles-page .heading-actions .secondary-button {
+  border: 1px solid var(--vehicles-border);
+  background: var(--vehicles-surface);
+  color: var(--vehicles-text);
+}
+
+.vehicles-page .heading-actions .secondary-button:hover {
+  border-color: var(--vehicles-accent);
+  background: var(--vehicles-surface-secondary);
+  box-shadow: var(--vehicles-shadow);
+}
+
+.vehicles-page .heading-actions .primary-button {
+  border: 1px solid var(--vehicles-accent);
+  background: var(--vehicles-accent);
+  color: #ffffff;
+}
+
+.vehicles-page .heading-actions .primary-button:hover {
+  border-color: var(--vehicles-accent-hover);
+  background: var(--vehicles-accent-hover);
+  box-shadow: 0 7px 18px rgba(8, 127, 229, 0.2);
+}
+
+/* =========================================
+   REGISTRATION FORM
+========================================= */
+
+.vehicles-page .form-panel {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 15px 20px;
+  align-items: center;
+  margin-bottom: 26px;
+  padding: 25px;
+  border: 1px solid var(--vehicles-border);
+  border-radius: 12px;
+  color: var(--vehicles-text);
+  background: var(--vehicles-surface);
+  box-shadow: var(--vehicles-shadow);
+}
+
+.vehicles-page .form-panel h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--vehicles-border);
+  color: var(--vehicles-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.vehicles-page .form-panel label {
+  grid-column: 1;
+  align-self: center;
+  color: var(--vehicles-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vehicles-page .form-panel input {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--vehicles-border);
+  border-radius: 7px;
+  outline: none;
+  color: var(--vehicles-text);
+  background: var(--vehicles-input);
+  font-family: inherit;
+  font-size: 13px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.vehicles-page .form-panel input::placeholder {
+  color: var(--vehicles-muted);
+  opacity: 0.8;
+}
+
+.vehicles-page .form-panel input:focus {
+  border-color: var(--vehicles-accent);
+  box-shadow: 0 0 0 3px rgba(22, 139, 250, 0.12);
+}
+
+.vehicles-page .form-panel button {
+  grid-column: 1 / -1;
+  justify-self: end;
+  min-height: 43px;
+  padding: 0 22px;
+  border: 1px solid var(--vehicles-accent);
+  border-radius: 7px;
+  background: var(--vehicles-accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.vehicles-page .form-panel button:hover:not(:disabled) {
+  background: var(--vehicles-accent-hover);
+  transform: translateY(-1px);
+}
+
+.vehicles-page .form-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   VEHICLE GRID
+========================================= */
+
+.vehicles-page .vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 290px), 340px)
+  );
+  align-items: start;
+  gap: 20px;
+}
+
+.vehicles-page .vehicle-grid > * {
+  min-width: 0;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.vehicles-page .vehicle-grid > *:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.vehicles-page .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 35px 20px;
+  border: 1px dashed var(--vehicles-border);
+  border-radius: 12px;
+  color: var(--vehicles-muted);
+  background: var(--vehicles-surface);
+  text-align: center;
+  box-shadow: var(--vehicles-shadow);
+}
+
+.vehicles-page .empty-state > svg {
+  margin-bottom: 15px;
+  color: var(--vehicles-accent);
+}
+
+.vehicles-page .empty-state h3 {
+  margin: 0 0 8px;
+  color: var(--vehicles-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.vehicles-page .empty-state p {
+  margin: 0;
+  color: var(--vehicles-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vehicles-page > * {
+  min-width: 0;
+}
+
+/* =========================================
+   LIGHT MODE — VEHICLE CARD
+========================================= */
+
+html[data-theme="light"] .vehicles-page .vehicle-card {
+  background: #ffffff !important;
+  color: #17243a !important;
+  border-color: #d8e0e9 !important;
+  opacity: 1 !important;
+  box-shadow: 0 8px 24px rgba(19, 38, 64, 0.08);
+}
+
+/* Card content */
+
+html[data-theme="light"] .vehicles-page .vehicle-card h1,
+html[data-theme="light"] .vehicles-page .vehicle-card h2,
+html[data-theme="light"] .vehicles-page .vehicle-card h3,
+html[data-theme="light"] .vehicles-page .vehicle-card p,
+html[data-theme="light"] .vehicles-page .vehicle-card strong {
+  opacity: 1 !important;
+}
+
+html[data-theme="light"] .vehicles-page .vehicle-card h1,
+html[data-theme="light"] .vehicles-page .vehicle-card h2,
+html[data-theme="light"] .vehicles-page .vehicle-card h3,
+html[data-theme="light"] .vehicles-page .vehicle-card .vehicle-name,
+html[data-theme="light"] .vehicles-page .vehicle-card .vehicle-brand {
+  color: #17243a !important;
+}
+
+html[data-theme="light"] .vehicles-page .vehicle-card p,
+html[data-theme="light"] .vehicles-page .vehicle-card small {
+  color: #40516a !important;
+}
+
+/* =========================================
+   CRITICAL FIX — VEHICLE PROFILE BADGE
+========================================= */
+
+/*
+  The profile badge sits on top of the vehicle image.
+  Force a dark badge background and white text in
+  Light Mode, regardless of inherited text styles.
+*/
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-profile,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-profile-label,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-badge,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.profile-badge,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+[class*="profile"],
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+[class*="badge"] {
+  color: #ffffff !important;
+  background-color: #172333 !important;
+  background: #172333 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+/* Badge text and nested elements */
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-profile *,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-profile-label *,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-badge *,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.profile-badge *,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+[class*="profile"] *,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+[class*="badge"] * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Profile badge icon */
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+[class*="profile"] svg,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+[class*="badge"] svg {
+  color: #ffffff !important;
+  fill: none !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Ensure image and badge remain visible */
+
+html[data-theme="light"] .vehicles-page .vehicle-card img {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* =========================================
+   LIGHT MODE — VEHICLE INFORMATION
+========================================= */
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-meta,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-details,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-specs,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-number,
+
+html[data-theme="light"] .vehicles-page .vehicle-card
+.vehicle-year {
+  color: #40516a !important;
+  opacity: 1 !important;
+}
+
+/* Vehicle category */
+
+html[data-theme="light"] .vehicles-page .vehicle-card .eyebrow {
+  color: #087fe5 !important;
+  opacity: 1 !important;
+}
+
+/* Icons */
+
+html[data-theme="light"] .vehicles-page .vehicle-card svg {
+  opacity: 1 !important;
+}
+
+/* Separators */
+
+html[data-theme="light"] .vehicles-page .vehicle-card hr,
+html[data-theme="light"] .vehicles-page .vehicle-card .divider {
+  border-color: #d8e0e9 !important;
+}
+
+/* Active status */
+
+html[data-theme="light"] .vehicles-page .vehicle-card .status,
+html[data-theme="light"] .vehicles-page .vehicle-card .status-active {
+  color: #087c50 !important;
+  opacity: 1 !important;
+}
+
+/* View details */
+
+html[data-theme="light"] .vehicles-page .vehicle-card a,
+html[data-theme="light"] .vehicles-page .vehicle-card .view-details {
+  color: #087fe5 !important;
+  opacity: 1 !important;
+}
+
+/* =========================================
+   DARK MODE — PRESERVE EXISTING DESIGN
+========================================= */
+
+html[data-theme="dark"] .vehicles-page .vehicle-card {
+  color: #f2f6fc;
+}
+
+html[data-theme="dark"] .vehicles-page .vehicle-card h1,
+html[data-theme="dark"] .vehicles-page .vehicle-card h2,
+html[data-theme="dark"] .vehicles-page .vehicle-card h3 {
+  color: #f2f6fc;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .vehicles-page .vehicle-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, 280px), 1fr)
+    );
+  }
+}
+
+@media (max-width: 700px) {
+  .vehicles-page .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .vehicles-page .heading-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .vehicles-page .form-panel {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    padding: 19px;
+  }
+
+  .vehicles-page .form-panel label,
+  .vehicles-page .form-panel input {
+    grid-column: 1;
+  }
+
+  .vehicles-page .form-panel label {
+    margin-top: 7px;
+  }
+
+  .vehicles-page .form-panel button {
+    grid-column: 1;
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vehicles-page .heading-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vehicles-page .heading-actions button {
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .vehicles-page .vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicles-page .empty-state {
+    min-height: 220px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .vehicles-page *,
+  .vehicles-page *::before,
+  .vehicles-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* =====================================================
+   FINAL LIGHT MODE OVERRIDE — MY VEHICLES
+   Fix card body and VEHICLE PROFILE badge visibility
+===================================================== */
+
+@media (prefers-color-scheme: light) {
+  /* No automatic theme changes here */
+}
+
+/* Vehicle cards — target actual grid children */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * {
+  background-color: #ffffff !important;
+  color: #17243a !important;
+  border-color: #d8e0e9 !important;
+  opacity: 1 !important;
+}
+
+/* All card content text */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * h1,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * h2,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * h3,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * p,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * span,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * label,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * strong,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * small {
+  color: #17243a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-text-fill-color: #17243a !important;
+}
+
+/* Vehicle information */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * svg {
+  color: #087fe5 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Card body backgrounds */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:not(:first-child) {
+  background-color: #ffffff !important;
+}
+
+/* Vehicle profile badge */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * [class*="profile"],
+html[data-theme="light"] .vehicles-page .vehicle-grid > * [class*="badge"] {
+  background: #172333 !important;
+  background-color: #172333 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Every element inside profile badge */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * [class*="profile"] *,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * [class*="badge"] * {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Preserve vehicle image */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * img {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Vehicle category */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * .eyebrow {
+  color: #087fe5 !important;
+  -webkit-text-fill-color: #087fe5 !important;
+}
+
+/* Registration and model year */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * .vehicle-meta,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * .vehicle-number,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * .vehicle-year {
+  color: #40516a !important;
+  -webkit-text-fill-color: #40516a !important;
+}
+
+/* Active status */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * .status,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * .status-active {
+  color: #087c50 !important;
+  -webkit-text-fill-color: #087c50 !important;
+}
+
+/* View details */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * a,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * .view-details {
+  color: #087fe5 !important;
+  -webkit-text-fill-color: #087fe5 !important;
+}
+
+/* Preserve Dark Mode */
+html[data-theme="dark"] .vehicles-page .vehicle-grid > * {
+  background-color: initial;
+  color: #f2f6fc;
+}
+
+
+/* ================================================
+   LIGHT MODE — VEHICLE IMAGE OVERLAY TEXT FIX
+================================================ */
+
+/* Vehicle image container */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child {
+  position: relative;
+}
+
+/* All text displayed over the vehicle image */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child span,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child p,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child label,
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child small {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* VEHICLE PROFILE badge */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child [class*="profile"],
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child [class*="tag"],
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child [class*="label"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-color: #172333 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Badge icon */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Mercedes-Benz image watermark */
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child [class*="watermark"],
+html[data-theme="light"] .vehicles-page .vehicle-grid > * > div:first-child [class*="brand-overlay"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8) !important;
+}

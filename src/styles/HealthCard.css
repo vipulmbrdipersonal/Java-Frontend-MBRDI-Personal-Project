@@ -1,0 +1,321 @@
+/* =====================================================
+   MERCEDES-BENZ HEALTH ASSESSMENT CARD
+   LIGHT + DARK THEME
+===================================================== */
+
+.health-card {
+  --health-color: #25bd83;
+  --health-soft: rgba(37,189,131,.13);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 210px;
+  padding: 17px;
+  overflow: hidden;
+  border: 1px solid var(--health-border, #303d4d);
+  border-top: 3px solid var(--health-color);
+  border-radius: 10px;
+  background: var(--health-surface, #141c27);
+  color: var(--health-text, #f1f5f9);
+  box-shadow: 0 4px 15px rgba(0,0,0,.09);
+  box-sizing: border-box;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+:root[data-theme="light"] .health-card {
+  --health-surface: #ffffff;
+  --health-text: #172638;
+  --health-muted: #697b8e;
+  --health-border: #dce4ec;
+}
+
+/* DARK THEME */
+
+:root[data-theme="dark"] .health-card,
+:root:not([data-theme]) .health-card {
+  --health-surface: #141c27;
+  --health-text: #f1f5f9;
+  --health-muted: #a3b0bf;
+  --health-border: #303d4d;
+}
+
+/* STATUS VARIANTS */
+
+.health-card--healthy {
+  --health-color: #25bd83;
+  --health-soft: rgba(37,189,131,.14);
+}
+
+.health-card--warning {
+  --health-color: #eab443;
+  --health-soft: rgba(234,180,67,.15);
+}
+
+.health-card--critical {
+  --health-color: #ef6672;
+  --health-soft: rgba(239,102,114,.15);
+}
+
+.health-card--unknown {
+  --health-color: #8b9bad;
+  --health-soft: rgba(139,155,173,.14);
+}
+
+.health-card:hover {
+  border-color: var(--health-color);
+  box-shadow: 0 9px 22px rgba(0,0,0,.13);
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.health-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.health-card-heading > div {
+  min-width: 0;
+}
+
+.health-card-eyebrow {
+  display: block;
+  color: var(--health-muted);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+.health-card-heading h3 {
+  margin: 5px 0 0;
+  color: var(--health-text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.health-card-main-icon {
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--health-soft);
+  border-radius: 10px;
+  background: var(--health-soft);
+  color: var(--health-color);
+}
+
+/* =====================================================
+   SCORE RING
+===================================================== */
+
+.health-card-score-section {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+  margin-bottom: 15px;
+}
+
+.health-score-ring {
+  position: relative;
+  display: grid;
+  flex: 0 0 82px;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--health-color) var(--health-progress),
+    rgba(140,155,173,.2) var(--health-progress)
+  );
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.health-score-ring-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border: 1px solid var(--health-border);
+  border-radius: 50%;
+  background: var(--health-surface);
+}
+
+.health-score-ring-inner strong {
+  color: var(--health-text);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.health-score-ring-inner span {
+  margin-top: 4px;
+  color: var(--health-muted);
+  font-size: 7px;
+  font-weight: 850;
+  letter-spacing: .45px;
+}
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.health-card-status-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.health-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .4px;
+}
+
+.health-status-badge--healthy {
+  border-color: rgba(37,189,131,.25);
+  background: rgba(37,189,131,.14);
+  color: #35c992;
+}
+
+.health-status-badge--warning {
+  border-color: rgba(234,180,67,.25);
+  background: rgba(234,180,67,.14);
+  color: #edbd53;
+}
+
+.health-status-badge--critical {
+  border-color: rgba(239,102,114,.25);
+  background: rgba(239,102,114,.14);
+  color: #f27b86;
+}
+
+.health-status-badge--unknown {
+  border-color: var(--health-border);
+  background: var(--health-soft);
+  color: var(--health-muted);
+}
+
+:root[data-theme="light"] .health-status-badge--healthy {
+  color: #087c50;
+}
+
+:root[data-theme="light"] .health-status-badge--warning {
+  color: #946400;
+}
+
+:root[data-theme="light"] .health-status-badge--critical {
+  color: #bd3040;
+}
+
+.health-card-status-caption {
+  color: var(--health-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   VEHICLE IDENTIFIER
+===================================================== */
+
+.health-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 35px;
+  padding: 8px 10px;
+  overflow: hidden;
+  border: 1px solid var(--health-border);
+  border-radius: 7px;
+  background: var(--health-soft);
+  color: var(--health-muted);
+  box-sizing: border-box;
+}
+
+.health-status svg {
+  flex: 0 0 auto;
+  color: var(--health-color);
+}
+
+.health-status span {
+  overflow: hidden;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.health-card-description {
+  display: -webkit-box;
+  margin: 10px 0 0;
+  overflow: hidden;
+  color: var(--health-muted);
+  font-size: 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+  .health-card {
+    min-height: 195px;
+    padding: 14px;
+  }
+
+  .health-card-score-section {
+    gap: 13px;
+  }
+
+  .health-score-ring {
+    flex-basis: 75px;
+    width: 75px;
+    height: 75px;
+  }
+
+  .health-score-ring-inner {
+    width: 61px;
+    height: 61px;
+  }
+
+  .health-score-ring-inner strong {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .health-card,
+  .health-card * {
+    transition-duration: .01ms !important;
+  }
+}

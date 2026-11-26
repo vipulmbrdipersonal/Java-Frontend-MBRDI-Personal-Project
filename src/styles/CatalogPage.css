@@ -1,0 +1,412 @@
+
+/* =========================================
+   CATALOGUE THEME VARIABLES
+========================================= */
+
+.catalog-page {
+  --text-primary: #202936;
+  --text-secondary: #596575;
+  --border-color: #d7dee8;
+  --card-background: #ffffff;
+  --surface-secondary: #edf1f6;
+  --catalog-accent: #172b46;
+  --catalog-hover: #294c75;
+
+  padding-bottom: 40px;
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .catalog-page {
+  --text-primary: #202936;
+  --text-secondary: #596575;
+  --border-color: #d7dee8;
+  --card-background: #ffffff;
+  --surface-secondary: #edf1f6;
+  --catalog-accent: #172b46;
+  --catalog-hover: #294c75;
+}
+
+html[data-theme="dark"] .catalog-page {
+  --text-primary: #f4f7fc;
+  --text-secondary: #b8c5d8;
+  --border-color: #344966;
+  --card-background: #101a2b;
+  --surface-secondary: #17263a;
+  --catalog-accent: #1688f8;
+  --catalog-hover: #399bff;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.catalog-page .page-heading h1 {
+  color: var(--text-primary);
+}
+
+.catalog-page .page-heading p {
+  color: var(--text-secondary);
+}
+
+.catalog-page .eyebrow {
+  color: var(--catalog-accent);
+  font-weight: 700;
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.catalog-search-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  margin: 24px 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-background);
+  color: var(--text-secondary);
+}
+
+.catalog-search-panel:focus-within {
+  border-color: var(--catalog-accent);
+  box-shadow: 0 0 0 3px rgba(22, 136, 248, 0.12);
+}
+
+.catalog-search-panel input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.catalog-search-panel input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.85;
+}
+
+.catalog-search-panel button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: var(--catalog-accent);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.catalog-search-panel button:hover {
+  background: var(--catalog-hover);
+}
+
+/* =========================================
+   RESULTS
+========================================= */
+
+.catalog-results-heading {
+  margin: 20px 0 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* =========================================
+   VEHICLE GRID AND CARDS
+========================================= */
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.catalog-card {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-background);
+  color: var(--text-primary);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+html[data-theme="dark"] .catalog-card {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.catalog-card-clickable {
+  cursor: pointer;
+}
+
+.catalog-card-clickable:hover {
+  transform: translateY(-5px);
+  border-color: var(--catalog-accent);
+  box-shadow: 0 12px 28px rgba(22, 136, 248, 0.13);
+}
+
+.catalog-card-clickable:focus-visible {
+  outline: 2px solid var(--catalog-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   VEHICLE IMAGE
+========================================= */
+
+.catalog-art {
+  position: relative;
+  height: 215px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--surface-secondary);
+}
+
+.catalog-vehicle-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  transition: transform 0.4s ease;
+}
+
+.catalog-card-clickable:hover .catalog-vehicle-photo {
+  transform: scale(1.06);
+}
+
+.catalog-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.catalog-image-placeholder span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.catalog-image-failed .catalog-image-placeholder {
+  display: flex;
+}
+
+.catalog-image-caption {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  bottom: 12px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.76);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   VEHICLE DETAILS
+========================================= */
+
+.catalog-details {
+  padding: 20px;
+  background: var(--card-background);
+}
+
+.catalog-details h3 {
+  margin: 9px 0;
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.catalog-details > p {
+  min-height: 38px;
+  margin: 8px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.catalog-model-year {
+  display: block;
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* =========================================
+   PRICE AND VIEW DETAILS
+========================================= */
+
+.catalog-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+
+.catalog-card-footer > strong {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.catalog-view-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--catalog-accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.catalog-card-clickable:hover .catalog-view-details {
+  color: var(--catalog-hover);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.catalog-page .empty-state {
+  color: var(--text-secondary);
+}
+
+.catalog-page .empty-state h3 {
+  color: var(--text-primary);
+}
+
+.catalog-page .empty-state p {
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-art {
+    height: 200px;
+  }
+
+  .catalog-details {
+    padding: 16px;
+  }
+
+  .catalog-search-panel {
+    flex-wrap: wrap;
+  }
+
+  .catalog-search-panel button {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   CATALOG PHOTO BRAND CAPTION
+========================================= */
+
+.catalog-page .catalog-image-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: rgba(5, 13, 25, 0.82);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="light"] .catalog-page .catalog-image-placeholder {
+  color: #26364b;
+}
+
+html[data-theme="light"] .catalog-page .catalog-image-placeholder span {
+  color: #ffffff;
+  background: #172b46;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   SEARCH CLEAR BUTTON
+========================================= */
+
+.catalog-page .catalog-clear-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.catalog-page .catalog-clear-search:hover {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+.catalog-page .catalog-search-panel input {
+  min-width: 0;
+  flex: 1;
+}
+
+html[data-theme="light"] .catalog-page .catalog-search-panel input {
+  color: #202936;
+}
+
+html[data-theme="light"] .catalog-page .catalog-search-panel input::placeholder {
+  color: #687587;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .catalog-page .catalog-search-panel input {
+  color: #f4f7fc;
+}
+
+html[data-theme="dark"] .catalog-page .catalog-search-panel input::placeholder {
+  color: #a9b7ca;
+  opacity: 1;
+}

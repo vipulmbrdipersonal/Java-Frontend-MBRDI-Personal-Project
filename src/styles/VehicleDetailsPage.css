@@ -1,0 +1,469 @@
+
+/* =====================================================
+   MERCEDES-BENZ VEHICLE DETAILS
+   Premium dashboard styling – Dark and Light themes
+===================================================== */
+
+/* ---------- Theme variables: Light ---------- */
+
+.vehicle-details-page {
+  --vd-page: transparent;
+  --vd-surface: #ffffff;
+  --vd-surface-secondary: #f3f6fa;
+  --vd-surface-hover: #eaf0f7;
+  --vd-text: #172438;
+  --vd-muted: #607087;
+  --vd-border: #d8e0e9;
+  --vd-accent: #1688f8;
+  --vd-accent-hover: #0875df;
+  --vd-icon-bg: #e8eef6;
+  --vd-icon-color: #243750;
+  --vd-shadow: 0 5px 18px rgba(20, 38, 60, 0.06);
+
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0 45px;
+  color: var(--vd-text);
+}
+
+/* ---------- Theme variables: Dark ---------- */
+
+html[data-theme="dark"] .vehicle-details-page,
+[data-theme="dark"] .vehicle-details-page {
+  --vd-page: transparent;
+  --vd-surface: #111c2c;
+  --vd-surface-secondary: #19263a;
+  --vd-surface-hover: #22334b;
+  --vd-text: #f3f6fb;
+  --vd-muted: #aabbd0;
+  --vd-border: #34465e;
+  --vd-accent: #1688f8;
+  --vd-accent-hover: #48a4ff;
+  --vd-icon-bg: #26364d;
+  --vd-icon-color: #dce8f7;
+  --vd-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Back button ---------- */
+
+.vehicle-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 9px 15px;
+  margin-bottom: 22px;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 7px;
+  background: var(--vd-surface);
+  color: var(--vd-text);
+
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vehicle-back-button:hover {
+  background: var(--vd-surface-hover);
+  border-color: var(--vd-accent);
+  transform: translateX(-3px);
+}
+
+.vehicle-back-button:focus-visible {
+  outline: 2px solid var(--vd-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Hero section ---------- */
+
+.vehicle-details-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 36px;
+
+  min-height: 340px;
+  padding: 32px;
+
+  overflow: hidden;
+  border: 1px solid var(--vd-border);
+  border-radius: 13px;
+
+  background: var(--vd-surface-secondary);
+  box-shadow: var(--vd-shadow);
+}
+
+html[data-theme="dark"] .vehicle-details-hero,
+[data-theme="dark"] .vehicle-details-hero {
+  background:
+    linear-gradient(
+      115deg,
+      #19263a 0%,
+      #1a2940 55%,
+      #172438 100%
+    );
+}
+
+/* ---------- Hero content ---------- */
+
+.vehicle-details-hero-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.vehicle-details-hero-content .eyebrow {
+  display: inline-block;
+  color: var(--vd-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.6;
+}
+
+.vehicle-details-hero-content h1 {
+  margin: 13px 0 12px;
+  color: var(--vd-text);
+  font-size: clamp(30px, 3.5vw, 43px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+}
+
+.vehicle-details-hero-content p {
+  max-width: 540px;
+  margin: 0;
+  color: var(--vd-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* ---------- Vehicle metadata badges ---------- */
+
+.vehicle-details-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.vehicle-details-meta span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 29px;
+  padding: 6px 12px;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 20px;
+
+  background: rgba(128, 150, 180, 0.08);
+  color: var(--vd-text);
+
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* ---------- Vehicle image: full frame ---------- */
+
+.vehicle-details-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 280px;
+  min-height: 260px;
+
+  overflow: hidden;
+  border: 1px solid var(--vd-border);
+  border-radius: 10px;
+
+  background: #172438;
+  color: #dce8f7;
+}
+
+.vehicle-details-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.55s ease;
+}
+
+.vehicle-details-image:hover img {
+  transform: scale(1.045);
+}
+
+.vehicle-details-image > svg {
+  color: #aabbd0;
+}
+
+/* ---------- Section headings ---------- */
+
+.vehicle-details-section {
+  margin-top: 36px;
+}
+
+.vehicle-section-heading {
+  margin-bottom: 19px;
+}
+
+.vehicle-section-heading .eyebrow {
+  display: inline-block;
+  color: var(--vd-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.vehicle-section-heading h2 {
+  margin: 8px 0 0;
+  color: var(--vd-text);
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+/* ---------- Vehicle information cards ---------- */
+
+.vehicle-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.vehicle-specification {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-width: 0;
+  min-height: 78px;
+  padding: 15px;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 9px;
+
+  background: var(--vd-surface);
+  box-shadow: var(--vd-shadow);
+
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease;
+}
+
+.vehicle-specification:hover {
+  transform: translateY(-2px);
+  border-color: var(--vd-accent);
+  background: var(--vd-surface-hover);
+}
+
+/* ---------- Specification icons ---------- */
+
+.vehicle-spec-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 8px;
+
+  background: var(--vd-icon-bg);
+  color: var(--vd-icon-color);
+}
+
+.vehicle-specification > div:last-child {
+  min-width: 0;
+}
+
+.vehicle-specification span {
+  display: block;
+  margin-bottom: 5px;
+
+  color: var(--vd-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.vehicle-specification strong {
+  display: block;
+  overflow-wrap: anywhere;
+
+  color: var(--vd-text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ---------- Vehicle features ---------- */
+
+.vehicle-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vehicle-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 14px 16px;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 8px;
+
+  background: var(--vd-surface);
+  color: var(--vd-text);
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.vehicle-feature:hover {
+  border-color: var(--vd-accent);
+  background: var(--vd-surface-hover);
+}
+
+.vehicle-feature-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 23px;
+  height: 23px;
+
+  border: 1px solid rgba(35, 165, 112, 0.25);
+  border-radius: 50%;
+
+  background: rgba(35, 165, 112, 0.12);
+  color: #20a878;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ---------- Catalogue notice ---------- */
+
+.vehicle-catalog-notice,
+.vehicle-details-error {
+  padding: 21px;
+  margin-top: 25px;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 9px;
+
+  background: var(--vd-surface);
+  color: var(--vd-text);
+  box-shadow: var(--vd-shadow);
+}
+
+.vehicle-catalog-notice h3 {
+  margin: 0 0 9px;
+  color: var(--vd-text);
+  font-size: 16px;
+}
+
+.vehicle-catalog-notice p {
+  margin: 0;
+  color: var(--vd-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.vehicle-details-error {
+  border-color: rgba(220, 70, 70, 0.35);
+  color: #d94b4b;
+}
+
+/* ---------- Responsive: tablet ---------- */
+
+@media (max-width: 1100px) {
+  .vehicle-details-hero {
+    gap: 24px;
+    padding: 25px;
+  }
+
+  .vehicle-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Responsive: mobile ---------- */
+
+@media (max-width: 700px) {
+  .vehicle-details-hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 21px;
+  }
+
+  .vehicle-details-image {
+    height: 250px;
+    min-height: 220px;
+  }
+
+  .vehicle-details-hero-content h1 {
+    font-size: 32px;
+  }
+
+  .vehicle-details-section {
+    margin-top: 29px;
+  }
+
+  .vehicle-details-grid,
+  .vehicle-features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .vehicle-details-page {
+    padding-top: 5px;
+  }
+
+  .vehicle-details-hero {
+    padding: 16px;
+  }
+
+  .vehicle-details-image {
+    height: 205px;
+    min-height: 190px;
+  }
+
+  .vehicle-details-hero-content h1 {
+    font-size: 28px;
+  }
+
+  .vehicle-specification {
+    padding: 13px;
+  }
+
+  .vehicle-section-heading h2 {
+    font-size: 20px;
+  }
+}
